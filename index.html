@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This meta tag is critical for mobile rendering -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Totally Legit Bank & Free V-Bucks</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: "Comic Sans MS", "Comic Sans", cursive;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            width: 100vw;
+        }
+        h1 {
+            color: red;
+            text-shadow: 2px 2px 5px yellow;
+            font-size: 36px;
+        }
+        .container {
+            border: 5px dashed red;
+            background: #222;
+            margin: 30px auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 0 20px red;
+        }
+        input {
+            background: #fff;
+            color: #000;
+            font-family: monospace;
+            font-size: 18px;
+            padding: 10px;
+            border: 4px solid lime;
+            margin: 10px 0;
+            width: 80%;
+            max-width: 400px;
+        }
+        button {
+            background: red;
+            color: yellow;
+            font-weight: bold;
+            font-size: 24px;
+            border: 6px outset orange;
+            padding: 15px 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 15px;
+            transition: transform 0.1s;
+        }
+        button:hover {
+            background: yellow;
+            color: red;
+            transform: scale(1.1);
+        }
+        .marquee {
+            color: fuchsia;
+            font-size: 28px;
+            font-weight: bold;
+            background: #111;
+            padding: 10px 0;
+            border-bottom: 2px solid fuchsia;
+            border-top: 2px solid fuchsia;
+            white-space: nowrap;
+        }
+        .shady-badges {
+            margin-top: 20px;
+            margin-bottom: 30px;
+            font-size: 20px;
+            padding: 0 10px;
+        }
+        .shady-badges span {
+            background: #fff;
+            color: #000;
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        .query-box {
+            background: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            margin-top: 30px;
+            border: 2px solid gray;
+            text-align: left;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .query-box code {
+            font-size: 16px;
+            line-height: 1.5;
+            display: block;
+            word-break: break-all;
+        }
+        .highlight {
+            color: #ff00ff;
+            font-weight: bold;
+            background: #333;
+            padding: 0 4px;
+            word-break: break-all;
+        }
+        .terms-marquee {
+            height: 60px;
+            font-size: 14px;
+            color: gray;
+            width: 80%;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        /* The Surprise Hacked Screen */
+        #hacked-screen {
+            display: none;
+            background: #ff00ff; /* Eye-bleeding pink */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: yellow;
+            text-shadow: 4px 4px red;
+            font-family: impact, sans-serif;
+            font-size: 50px;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        #hacked-screen h1 {
+            color: yellow;
+            font-size: 10vw;
+            margin: 0 0 20px 0;
+            animation: blinker 0.1s infinite;
+            text-align: center;
+        }
+        #hacked-screen h2 {
+            color: lime;
+            text-shadow: 2px 2px #000;
+            font-size: 40px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            word-wrap: break-word;
+        }
+        @keyframes blinker {
+            0% { opacity: 1; transform: scale(1) rotate(-3deg); }
+            50% { opacity: 0; transform: scale(1.1) rotate(3deg); }
+            100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+        }
+        .gif-container {
+            max-width: 400px;
+            width: 100%;
+            border: 10px dotted lime;
+            box-shadow: 0 0 50px red;
+            background: #fff;
+        }
+        .blink-text {
+            animation: slowblink 0.5s infinite;
+        }
+        @keyframes slowblink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* --- MOBILE OPTIMIZATIONS --- */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+            .container {
+                width: 95%;
+                padding: 15px;
+                border-width: 3px;
+                margin: 15px auto;
+            }
+            .marquee {
+                font-size: 18px;
+                padding: 5px 0;
+            }
+            input {
+                width: 100%;
+                font-size: 16px;
+                padding: 8px;
+                margin: 8px 0;
+            }
+            button {
+                font-size: 20px;
+                padding: 12px 20px;
+                border-width: 4px;
+                width: 100%;
+            }
+            .query-box code {
+                font-size: 14px;
+            }
+            .shady-badges {
+                font-size: 14px;
+            }
+            .terms-marquee {
+                width: 95%;
+                font-size: 12px;
+            }
+            #hacked-screen h1 {
+                font-size: 45px;
+            }
+            #hacked-screen h2 {
+                font-size: 26px;
+            }
+            #hacked-screen p {
+                font-size: 16px !important;
+                text-align: center;
+            }
+            #hacked-screen button {
+                font-size: 18px !important;
+                padding: 10px;
+                width: 80%;
+            }
+            .gif-container {
+                border-width: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <marquee class="marquee" scrollamount="12" direction="left">🔥🔥🔥 AMAZING SECURE LOGIN 🔥 NO VIRUS 🔥 FREE ROBUX 🔥 DOWNLOAD MORE RAM 🔥🔥🔥</marquee>
+    <marquee class="marquee" scrollamount="15" direction="right" style="color:cyan; border-color: cyan;">🔒 VERY MILITARY GRADE ENCRYPTION 🔒 100% ANONYMOUS 🔒</marquee>
+
+    <div class="container">
+        <h1>LOGIN TO CLAIM PRIZE</h1>
+        <p style="color: yellow; font-size: 18px; font-weight: bold; margin-bottom: 20px;" class="blink-text">(ADMIN ACCOUNTS GET 1,000,000 V-BUCKS!!)</p>
+        <form id="loginForm">
+            <label style="font-size: 20px; color: cyan;"><strong>USERNAME:</strong></label><br>
+            <input type="text" id="username" placeholder="admin" autofocus><br>
+            <label style="font-size: 20px; color: cyan;"><strong>PASSWORD:</strong></label><br>
+            <!-- purposely using type="text" so the audience can see the injection -->
+            <input type="text" id="password" placeholder="super_secret_password"><br>
+            <button type="submit">LOGIN NOW !!! 💸</button>
+        </form>
+
+        <div class="query-box">
+            <h3 style="color: lime; margin-top: 0; text-decoration: underline; font-size: 18px;">Live Server Debug View:</h3>
+            <p style="margin-bottom: 5px; font-size: 14px; font-weight:bold;">Executing SQL Database Query:</p>
+            <code>
+                SELECT * FROM users<br>
+                WHERE username='<span class="highlight" id="q-user"></span>'<br>
+                AND password='<span class="highlight" id="q-pass"></span>'
+            </code>
+        </div>
+        
+        <p id="error-msg" style="color: red; font-size: 20px; font-weight: bold; display:none; background: yellow; border: 3px solid red; padding: 10px; margin-top: 15px;" class="blink-text">
+            ❌ LOGIN FAILED! TRY HARDER HACKER!
+        </p>
+    </div>
+
+    <div class="shady-badges">
+        <span>✅ McAfee SECURE</span>  
+        <span>🛡️ Norton Protected</span>  
+        <span>💯 Trustpilot Rating 5.0</span>
+        <br><br>
+        <marquee class="terms-marquee" direction="up" scrollamount="2">
+            Terms and conditions apply. By logging in you agree to give us your soul, your pet rock, and all your RAM. 
+            Not FDA approved. May cause spontaneous uncontrolled hacking. Any stolen credentials will be sold on the dark web.
+            We are not responsible for FBI raids.
+        </marquee>
+    </div>
+</div>
+
+<div id="hacked-screen">
+    <h1>YOU HACKEDDED!!!</h1>
+    <div class="gif-container" id="tenor-gif">
+        <div class="tenor-gif-embed" data-postid="16632310" data-share-method="host" data-aspect-ratio="0.875" data-width="100%"><a href="https://tenor.com/view/funny-monkey-bleh-mocking-tongue-out-gif-16632310">Funny Monkey Sticker</a>from <a href="https://tenor.com/search/funny-stickers">Funny Stickers</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+    </div>
+    <br>
+    <h2>[ ACCESS GRANTED: ROOT PRIVILEGES ]</h2>
+    <p style="color: white; font-size: 20px; text-shadow: none; font-family: sans-serif;">(SQL Injection successful!)</p>
+    <button onclick="location.reload()" style="font-size: 24px; font-family: 'Comic Sans MS';">HACK AGAIN!</button>
+</div>
+
+<script>
+    const userIn = document.getElementById('username');
+    const passIn = document.getElementById('password');
+    const qUser = document.getElementById('q-user');
+    const qPass = document.getElementById('q-pass');
+
+    // Update the live SQL query as the user types
+    function updateQuery() {
+        qUser.textContent = userIn.value;
+        qPass.textContent = passIn.value;
+    }
+
+    userIn.addEventListener('input', updateQuery);
+    passIn.addEventListener('input', updateQuery);
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = userIn.value;
+        const password = passIn.value;
+        
+        // Very basic SQL Injection simulation rules
+        const sqlInjectionKeywords = ["' OR", "' OR '", "'='", "' --", "'/*", "\" OR", "1=1", "OR 1=1"];
+        let isInjected = false;
+
+        // Check if user or pass contains basic injection vectors
+        for (let keyword of sqlInjectionKeywords) {
+            if (username.toUpperCase().includes(keyword) || password.toUpperCase().includes(keyword)) {
+                isInjected = true;
+                break;
+            }
+        }
+
+        if (isInjected || (username === "admin" && password === "")) { 
+            if(isInjected) {
+                // Success! Show hacked screen
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('hacked-screen').style.display = 'flex';
+                
+                // Add a sound beep for fun if possible (using web audio API)
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(800, ctx.currentTime);
+                    osc.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.5);
+                } catch(err) {
+                    console.log("Audio not supported or blocked");
+                }
+            } else {
+                showError();
+            }
+        } else {
+            showError();
+        }
+    });
+
+    function showError() {
+        const errorMsg = document.getElementById('error-msg');
+        errorMsg.style.display = 'block';
+        setTimeout(() => { errorMsg.style.display = 'none'; }, 2000);
+    }
+</script>
+</body>
+</html>
